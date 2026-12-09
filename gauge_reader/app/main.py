@@ -126,7 +126,7 @@ def on_connect(client, userdata, flags, rc):
     else:
         logging.error("MQTT connection refused, code: %s", rc)
 
-mqtt_client = mqtt.Client(client_id="gauge-reader")
+mqtt_client = mqtt.Client(client_id="gauge-reader-ha")
 mqtt_client.username_pw_set(
     mqtt_cfg["username"],
     mqtt_cfg["password"]

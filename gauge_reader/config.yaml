@@ -1,10 +1,10 @@
 name: "Gauge Reader"
 slug: gauge_reader
 version: "1.0.0"
-description: "Read an analog pressure gauge from an ESP32-CAM image using OpenCV and publish readings over MQTT"
+description: "OpenCV считывание показаний аналогового манометра с ESP32-CAM"
 url: "https://github.com/booroondook-eng/ha-gauge-reader"
 startup: services
-boot: auto
+boot: manual
 init: false
 arch:
   - amd64
@@ -21,10 +21,13 @@ options:
   mqtt_discovery_prefix: "homeassistant"
   gauge_min_pressure: 0.0
   gauge_max_pressure: 4.0
+  gauge_min_angle: 0.0
+  gauge_max_angle: 270.0
   gauge_center_x: 357
   gauge_center_y: 229
   gauge_start_angle: 135
   gauge_sweep_angle: 270
+  gauge_min_line_length: 25
 
 schema:
   camera_url: str
@@ -38,7 +41,10 @@ schema:
   mqtt_discovery_prefix: str
   gauge_min_pressure: float
   gauge_max_pressure: float
+  gauge_min_angle: float
+  gauge_max_angle: float
   gauge_center_x: int
   gauge_center_y: int
   gauge_start_angle: int
   gauge_sweep_angle: int
+  gauge_min_line_length: int

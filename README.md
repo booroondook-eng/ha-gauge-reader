@@ -1,39 +1,41 @@
 # Gauge Reader for Home Assistant
 
-An ESP32-CAM and OpenCV based reader for an analog pressure gauge. The app captures a still image from the camera, estimates the needle angle and pressure, and publishes the measurements to MQTT. Home Assistant entities are created through MQTT Discovery.
+Приложение считывает показания аналогового манометра по снимкам ESP32-CAM. OpenCV анализирует изображение, определяет угол стрелки и рассчитывает давление. Результаты публикуются в MQTT; датчики Home Assistant создаются через MQTT Discovery.
 
-## Install
+## Установка
 
-1. In Home Assistant, open **Settings → Apps → Install app**.
-2. Open the repositories menu and add:
+1. В Home Assistant откройте **Настройки → Приложения**.
+2. Добавьте репозиторий:
    `https://github.com/booroondook-eng/ha-gauge-reader`
-3. Find **Gauge Reader**, install it, and open its Configuration tab.
-4. Configure the camera snapshot URL and MQTT broker connection.
-5. Start the app.
+3. Найдите **Gauge Reader**, установите приложение и откройте вкладку конфигурации.
+4. Укажите URL снимка ESP32-CAM и параметры подключения к MQTT.
+5. Сохраните настройки и запустите приложение.
 
-## Configuration
+## Настройки
 
-The app exposes camera, MQTT, and gauge calibration settings in the Home Assistant UI.
+- **Camera URL**: HTTP-адрес JPEG-снимка с камеры.
+- **Camera interval / timeout**: интервал опроса и HTTP-тайм-аут в секундах.
+- **MQTT host / port / username / password**: параметры MQTT-брокера.
+- **MQTT topic**: топик давления. Топики угла, статуса, времени измерения и доступности формируются на его основе.
+- **MQTT discovery prefix**: обычно `homeassistant`.
+- **Gauge min/max pressure**: диапазон давления шкалы.
+- **Gauge center X/Y**: координаты оси вращения стрелки на полном изображении.
+- **Gauge start angle / sweep angle**: начальный угол шкалы и её угловой диапазон.
 
-- **Camera URL**: ESP32-CAM snapshot endpoint.
-- **Camera interval / timeout**: capture interval and HTTP timeout, in seconds.
-- **MQTT host / port / username / password**: broker connection details.
-- **MQTT topic**: pressure topic. Angle, status, last-update, and availability topics are derived from it.
-- **MQTT discovery prefix**: normally `homeassistant`.
-- **Pressure range**: minimum and maximum pressure values represented by the dial.
-- **Pivot coordinates**: X and Y coordinates of the needle rotation axis in the full camera image.
-- **Dial start angle / sweep angle**: starting direction and angular span of the scale, in degrees.
+Координаты и геометрия шкалы по умолчанию являются примером для изображения 640×480 и требуют калибровки под конкретный манометр.
 
-The default pivot coordinates and dial geometry are example values for a 640×480 image. Calibrate them for the image and gauge being used.
+В текущем алгоритме область анализа изображения и пороги уверенности заданы константами в `app/vision.py`. Параметры min/max angle и min line length пока сохраняются в конфигурации для совместимости, но алгоритмом не используются.
 
-The current recognition implementation analyzes a fixed image region and uses fixed confidence thresholds. These are currently source-code constants, not UI options.
+## Требования
 
-## Requirements
+- Home Assistant OS или другая установка с Supervisor и поддержкой приложений.
+- ESP32-CAM (или совместимый HTTP-источник снимков), доступный по сети Home Assistant.
+- Доступный MQTT-брокер.
 
-- Home Assistant OS or another Supervisor-based installation that supports apps.
-- An ESP32-CAM (or compatible HTTP snapshot source) reachable from the Home Assistant host.
-- An MQTT broker reachable from the app, with credentials if required.
+## Поддерживаемая архитектура
 
-## License
+На данный момент в манифесте указана `amd64`, так как на ней проверена рабочая установка.
 
-License not yet specified.
+## Лицензия
+
+Лицензия пока не выбрана.
